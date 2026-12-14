@@ -27,6 +27,6 @@ The status automatically refreshes every minute and after a session completes or
 
 ## Develop
 
-Use the Node.js version in `.nvmrc` (currently 26), pnpm 10.34.5, and Bun. Run `pnpm install --frozen-lockfile`, `pnpm test`, and `pnpm typecheck`. The tests check the files in the npm package and render the built TUI entrypoint from a `node_modules` directory. `npm publish` builds the TUI before packing it. You do not need GitHub credentials to run the tests. The package's `engines` field specifies the minimum supported Node.js version, which may be lower than the development and CI version.
+Use the Node.js version in `.nvmrc`, the pnpm version in the `packageManager` field of `package.json`, and Bun. `mise install` provides the first two. Run `pnpm install --frozen-lockfile`, `pnpm test`, and `pnpm typecheck`. The tests check the files in the npm package and render the built TUI entrypoint from a `node_modules` directory. `npm publish` builds the TUI before packing it. You do not need GitHub credentials to run the tests. The package's `engines` field specifies the minimum supported Node.js version, which may be lower than the development and CI version.
 
 See [RELEASING.md](RELEASING.md) to publish a version.
