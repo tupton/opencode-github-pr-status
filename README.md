@@ -7,13 +7,13 @@ Show the current branch's GitHub pull request in the OpenCode terminal prompt.
 ## Install
 
 ```sh
-opencode plugin add opencode-github-pr-status@0.4.0
+opencode plugin add opencode-github-pr-status@0.6.0
 ```
 
 
 ### Requirements
 
-- OpenCode V2 2.2.3 or later, which runs plugins with OpenTUI 0.8 or later. The plugin is tested with OpenCode 2.5.1. On an older OpenCode release, install `opencode-github-pr-status@0.4.0`.
+- OpenCode V2 2.2.3 or later, which runs plugins with OpenTUI 0.8 or later. The plugin is tested with OpenCode 2.5.1. On an older OpenCode release, install `opencode-github-pr-status@0.5.0`.
 - `git`
 - the [GitHub CLI](https://cli.github.com/). Sign in to GitHub with `gh auth login` before opening a session in a repository with a pull request.
 
