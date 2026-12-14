@@ -31,6 +31,26 @@ test("exports only a terminal plugin", () => {
   assert.equal(result.status, 0, result.stderr || result.error?.message);
 });
 
+test("declares and tests the OpenTUI versions of the pinned OpenCode SDK", () => {
+  const installed = (name: string) =>
+    JSON.parse(readFileSync(join(directory, "node_modules", name, "package.json"), "utf8"));
+  const sdk = installed("@opencode/plugin");
+  assert.equal(sdk.version, manifest.dependencies["@opencode/plugin"]);
+  assert.equal(manifest.devDependencies["@opencode/theme"], sdk.peerDependencies["@opencode/theme"]);
+
+  for (const name of ["@opentui/core", "@opentui/solid"]) {
+    // The supported range is a release decision. Change it deliberately, with the README.
+    const range: string = manifest.peerDependencies[name];
+    assert.equal(range, sdk.peerDependencies[name]);
+
+    const floor = /^>=(\d+)\.(\d+)\.(\d+)$/.exec(range)?.slice(1).map(Number);
+    assert.ok(floor, `${name} peer range ${range} is not a plain lower bound`);
+    const version: number[] = installed(name).version.split(".").map(Number);
+    const difference = version.map((part, index) => part - floor[index]).find((part) => part !== 0) ?? 0;
+    assert.ok(difference >= 0, `${name} ${version.join(".")} is outside the peer range ${range}`);
+  }
+});
+
 test("ships compiled plugin code instead of source files", () => {
   const result = spawnSync("npm", ["pack", "--dry-run", "--json"], {
     cwd: directory,
