@@ -40,11 +40,11 @@ function statusColor(theme: Context["theme"], tone: Indicator["tone"]) {
     case "warning":
       return theme.text.feedback.warning.base;
     case "muted":
-      return theme.hue.neutral[700];
+      return theme.text.faint;
     case "neutral":
-      return theme.hue.neutral[300];
+      return theme.text.muted;
     case "accent":
-      return theme.hue.accent[300];
+      return theme.hue.accent[400];
     default:
       return theme.text.action.primary.base;
   }
