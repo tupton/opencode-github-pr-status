@@ -1,6 +1,6 @@
 ## Development
 
-Scripts are in `package.json`; run them with pnpm. They call Bun, which `mise.toml` does not install.
+Scripts are in `package.json`; run them with pnpm. `pnpm build` and `pnpm test` need Bun, which `mise.toml` does not install.
 
 - Verify a change with both `pnpm test` and `pnpm typecheck`. Neither covers the other: Bun runs the tests without type checking.
 - `pnpm test` rebuilds `dist/` first, and `test/package.test.ts` exercises that build as an installed package, so a build error surfaces as a test failure.

@@ -14,12 +14,14 @@ These pull requests are not triage requests; the request-surface flag in `issue-
 
 ## The OpenCode group
 
-`test/package.test.ts` ties these versions together, so change them as a set:
+`test/package.test.ts` ties the `@opencode/*` and `@opentui/*` versions together, so change them as a set. It does not check `solid-js`.
 
 - `@opencode/theme` equals the `@opencode/theme` peer version of the pinned `@opencode/plugin`.
 - The `@opentui/*` peer ranges in `package.json` equal the ranges `@opencode/plugin` declares, and the installed `@opentui/*` versions fall inside them.
 
-A changed peer range changes which OpenCode releases the plugin supports. That is a release decision: update the requirements in `README.md` in the same change.
+Any `@opencode/plugin` bump changes the OpenCode version the plugin is tested with: update that version in the `README.md` requirements in the same change.
+
+A changed peer range also changes which OpenCode releases the plugin supports. That is a release decision: update the minimum OpenCode version and the fallback plugin version in the `README.md` requirements too.
 
 ## Audit failures
 
