@@ -1,0 +1,32 @@
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      opencode:
+        patterns:
+          - "@opencode/*"
+          - "@opentui/*"
+          - "solid-js"
+      dev-dependencies:
+        dependency-type: development
+        exclude-patterns:
+          - "@opencode/*"
+          - "@opentui/*"
+          - "solid-js"
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns:
+          - "*"
