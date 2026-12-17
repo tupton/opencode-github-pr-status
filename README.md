@@ -19,7 +19,7 @@ opencode plugin add opencode-github-pr-status@0.6.0
 
 ## Use
 
-Open an OpenCode session on a branch with a GitHub pull request. The prompt footer shows `PR #123`, colored by review and check status. Click the number to open the pull request in your browser.
+Start OpenCode in a repository on a branch with a GitHub pull request. The prompt footer shows `PR #123`, colored by review and check status. Click the number to open the pull request in your browser. Before the first message, the home screen shows the pull request for the directory OpenCode started in. In a session, it shows the pull request for the session's directory.
 
 The plugin also adds two commands: **GitHub PR: Open** and **GitHub PR: Refresh**.
 
