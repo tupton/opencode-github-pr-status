@@ -17,7 +17,8 @@ const cleanup = plugin.setup({
       return () => {};
     },
   },
-  data: { on: () => () => {} },
+  // No location, so the footer renders without running git or gh.
+  data: { on: () => () => {}, location: { default: () => undefined } },
   theme: { text: { base: color, muted: color } },
 });
 
