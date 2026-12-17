@@ -29,7 +29,7 @@ The Audit workflow runs `pnpm audit --audit-level high` on pushes to `main`, on 
 
 1. Bump the direct dependency that pulls in the vulnerable package.
 2. Regenerate the lockfile so the transitive dependency resolves to a patched version.
-3. Add a `pnpm.overrides` entry in `package.json`, scoped to the vulnerable range as the existing entries are.
+3. Add an `overrides` entry in `pnpm-workspace.yaml`, scoped to the vulnerable range as the existing entries are.
 
 Done when `pnpm audit --audit-level high`, `pnpm test`, and `pnpm typecheck` all pass.
 
