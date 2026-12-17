@@ -71,7 +71,8 @@ function PromptIndicator(props: {
     const current = indicator();
     if (!current) return props.api.theme.text.muted;
     const base = statusColor(props.api.theme, current.tone);
-    return active() ? props.api.theme.increase(base) : base;
+    // Hue steps run from foreground (100) to background (900), so decrease moves toward the text color.
+    return active() ? props.api.theme.decrease(base) : base;
   });
 
   // Show a pointer cursor while a clickable badge is hovered. Terminals without pointer support ignore it.
