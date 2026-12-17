@@ -65,10 +65,30 @@ function PromptIndicator(props: {
     const result = state.result();
     return result.kind === "pull-request" || result.kind === "error" ? result.indicator : undefined;
   });
+  const [hovered, setHovered] = createSignal(false);
+  const active = createMemo(() => hovered() && indicator() !== undefined);
+  const color = createMemo(() => {
+    const current = indicator();
+    if (!current) return props.api.theme.text.muted;
+    const base = statusColor(props.api.theme, current.tone);
+    return active() ? props.api.theme.increase(base) : base;
+  });
+
+  // Show a pointer cursor while a clickable badge is hovered. Terminals without pointer support ignore it.
+  let pointerSet = false;
+  const setPointer = (pointer: boolean) => {
+    if (pointer === pointerSet) return;
+    pointerSet = pointer;
+    props.api.renderer.setMousePointer(pointer ? "pointer" : "auto");
+  };
+  createEffect(() => setPointer(active()));
+  onCleanup(() => setPointer(false));
 
   return (
     <text
-      fg={indicator() ? statusColor(props.api.theme, indicator()!.tone) : props.api.theme.text.muted}
+      fg={color()}
+      onMouseOver={() => setHovered(true)}
+      onMouseOut={() => setHovered(false)}
       onMouseUp={() => {
         const directory = state.directory();
         if (indicator() && directory) void props.status.open(directory).then((outcome) => {
