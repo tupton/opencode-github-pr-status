@@ -14,9 +14,14 @@ function sessionDirectory(api: Context, sessionID: string) {
   return api.data.session.get(sessionID)?.location.directory;
 }
 
+// Before the first message there is no session, so the home screen uses the TUI's location.
+function locationDirectory(api: Context) {
+  return api.location?.directory ?? api.data.location.default()?.directory;
+}
+
 function usePullRequest(api: Context, status: PullRequestStatus, sessionID?: string) {
   const [result, setResult] = createSignal<IndicatorResult>({ kind: "loading" });
-  const directory = createMemo(() => sessionID ? sessionDirectory(api, sessionID) : undefined);
+  const directory = createMemo(() => sessionID ? sessionDirectory(api, sessionID) : locationDirectory(api));
 
   createEffect(() => {
     const current = directory();
@@ -78,8 +83,7 @@ function PromptIndicator(props: {
 
 function activeDirectory(api: Context) {
   const route = api.ui.router.current();
-  if (route.type !== "session") return;
-  return sessionDirectory(api, route.sessionID);
+  return route.type === "session" ? sessionDirectory(api, route.sessionID) : locationDirectory(api);
 }
 
 function showOutcome(api: Context, outcome: ActionOutcome) {
