@@ -1,6 +1,6 @@
 {
   "name": "opencode-github-pr-status",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "packageManager": "pnpm@12.29.0",
   "description": "GitHub pull request status in the OpenCode terminal",
   "license": "MIT",
@@ -12,7 +12,11 @@
   "exports": {
     "./tui": "./dist/tui.js"
   },
-  "files": ["dist", "README.md", "LICENSE"],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "scripts": {
     "build": "bun scripts/build.mjs",
     "prepack": "bun scripts/build.mjs",
