@@ -2,7 +2,8 @@ name: Audit
 
 # Dependabot cannot open security updates for transitive dependencies in a
 # pnpm lockfile, so this is the signal that one needs a manual fix: bump the
-# parent, regenerate the lockfile, or add a `pnpm.overrides` entry.
+# parent, regenerate the lockfile, or add an `overrides` entry in
+# pnpm-workspace.yaml.
 
 on:
   push:

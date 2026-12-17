@@ -1,7 +1,7 @@
 {
   "name": "opencode-github-pr-status",
   "version": "0.6.0",
-  "packageManager": "pnpm@10.34.5",
+  "packageManager": "pnpm@12.29.0",
   "description": "GitHub pull request status in the OpenCode terminal",
   "license": "MIT",
   "type": "module",
@@ -37,12 +37,5 @@
   },
   "engines": {
     "node": ">=22.14.0"
-  },
-  "pnpm": {
-    "overrides": {
-      "tar@<8.0.2": "^8.0.2",
-      "glob@<14.0.6": "^14.0.6",
-      "minimatch@<11.0.8": "^11.0.8"
-    }
   }
 }
