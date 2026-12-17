@@ -1,6 +1,6 @@
 {
   "name": "opencode-github-pr-status",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "packageManager": "pnpm@12.29.0",
   "description": "GitHub pull request status in the OpenCode terminal",
   "license": "MIT",
