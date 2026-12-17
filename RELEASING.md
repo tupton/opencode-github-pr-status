@@ -1,21 +1,21 @@
 # Release a version
 
-A release has two halves. Pushing a tag makes CI **stage** the version on npm. The version is not installable until the maintainer **approves** it with two-factor authentication. A green Publish run therefore means "staged", not "published".
+A release has three steps. Pushing a version tag makes CI **stage** the version on npm. The maintainer then **approves** it with two-factor authentication, which makes it installable. Then the maintainer **announces** it with a GitHub release. A green Publish run means "staged", not "published".
+
+Nothing in the docs carries the release version. Update the `README.md` requirements in the change that alters supported OpenCode versions (see `docs/agents/dependencies.md`), not at release time.
 
 ## Stage
 
-1. Run `pnpm version <version> --no-git-tag-version`, then `pnpm install --lockfile-only` to keep the lockfile in sync.
-2. Update the requirements and install command in `README.md`:
-   - Set the install command to the new version.
-   - Set the tested OpenCode version to the pinned `@opencode/plugin` version in `package.json`.
-   - If the `@opentui/*` peer ranges changed since the last release, update the minimum OpenCode version and name the last release that supports older OpenCode as the fallback.
-3. Commit `package.json`, `README.md`, and any changes to `pnpm-lock.yaml`.
-4. Run `pnpm install --frozen-lockfile`, `pnpm test`, and `pnpm typecheck`. Merge the version change into the default branch.
-5. Tag that commit `v<version>` and push the tag. The `publish.yml` workflow checks that the tag matches `package.json`, then runs `npm stage publish` through npm trusted publishing.
+1. Check out `main`, pull, and confirm the working tree is clean.
+2. Run `pnpm install --frozen-lockfile`, `pnpm test`, and `pnpm typecheck`.
+3. Run `npm version <patch|minor|major>`, or `npm version <version>` to pick an exact version. This updates `package.json`, commits, and tags that commit `v<version>`.
+4. Push the commit and the tag together: `git push --atomic origin main v<version>`.
+
+The `publish.yml` workflow runs the tests, checks that the tag matches `package.json`, then runs `npm stage publish` through npm trusted publishing.
 
 ## Approve
 
-Only the maintainer can do this step: `npm stage approve` and `npm stage reject` both prompt for two-factor authentication. An agent stops after staging and asks the maintainer to approve.
+Only the maintainer can do this step: `npm stage approve` and `npm stage reject` both prompt for two-factor authentication. An agent stops after pushing the tag and asks the maintainer to approve.
 
 1. Sign in with `npm login` if `npm whoami` fails.
 2. Find the staged version: `npm stage list opencode-github-pr-status`.
@@ -23,11 +23,16 @@ Only the maintainer can do this step: `npm stage approve` and `npm stage reject`
 4. Publish it: `npm stage approve <stage-id>`. To discard it instead, run `npm stage reject <stage-id>`.
 5. Confirm with `npm view opencode-github-pr-status version`.
 
+## Announce
+
+Create the GitHub release only after the version is on npm, so the release never points at a version that cannot be installed. Create it from the existing tag, either in the GitHub UI or with `gh release create v<version> --verify-tag --generate-notes`. Do not let the release create the tag: the tag already exists and points at the version commit.
+
 ## Troubleshooting
 
 - **The Publish run is green but the version is not on npm.** It is staged and waiting for approval.
 - **Re-running Publish fails on `npm stage publish`.** The version is already staged; the workflow only skips versions that are fully published. Approve or reject the staged version instead of re-running.
-- **The staged contents are wrong.** Reject it, fix the problem, and stage again.
+- **The staged contents are wrong.** Reject it, fix the problem on `main`, and release the next patch version. Do not move a pushed tag.
+- **The push was rejected because `main` moved.** `--atomic` pushed nothing. Delete the local tag with `git tag -d v<version>`, reset the version commit with `git reset --hard HEAD~1`, pull, and start again.
 
 ## Trusted publisher
 

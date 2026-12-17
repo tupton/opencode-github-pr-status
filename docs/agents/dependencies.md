@@ -19,9 +19,7 @@ These pull requests are not triage requests; the request-surface flag in `issue-
 - `@opencode/theme` equals the `@opencode/theme` peer version of the pinned `@opencode/plugin`.
 - The `@opentui/*` peer ranges in `package.json` equal the ranges `@opencode/plugin` declares, and the installed `@opentui/*` versions fall inside them.
 
-Any `@opencode/plugin` bump changes the OpenCode version the plugin is tested with: update that version in the `README.md` requirements in the same change.
-
-A changed peer range also changes which OpenCode releases the plugin supports. That is a release decision: update the minimum OpenCode version and the fallback plugin version in the `README.md` requirements too.
+A changed peer range also changes which OpenCode releases the plugin supports. Update the `README.md` requirements in the same change: raise the minimum OpenCode version, and make the fallback the current `package.json` version, the last release that supports older OpenCode.
 
 ## Audit failures
 
