@@ -35,9 +35,9 @@
     "@opencode/theme": "2.5.1",
     "@opentui/core": "0.9.13",
     "@opentui/solid": "0.9.13",
-    "@types/node": "^24.0.0",
+    "@types/node": "^26.6.12",
     "solid-js": "1.9.16",
-    "typescript": "^5.9.0"
+    "typescript": "^7.0.2"
   },
   "engines": {
     "node": ">=22.14.0"
