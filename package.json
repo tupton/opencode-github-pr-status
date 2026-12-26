@@ -24,7 +24,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@opencode/plugin": "2.5.1"
+    "@opencode/plugin": "2.6.4"
   },
   "peerDependencies": {
     "@opentui/core": ">=0.8.0",
@@ -32,11 +32,11 @@
     "solid-js": ">=1.9.12 <2"
   },
   "devDependencies": {
-    "@opencode/theme": "2.5.1",
-    "@opentui/core": "0.9.13",
-    "@opentui/solid": "0.9.13",
+    "@opencode/theme": "2.6.4",
+    "@opentui/core": "0.9.19",
+    "@opentui/solid": "0.9.19",
     "@types/node": "^24.0.0",
-    "solid-js": "1.9.16",
+    "solid-js": "2.0.5",
     "typescript": "^5.9.0"
   },
   "engines": {
